@@ -7,8 +7,12 @@ async function fetchData() {
 
     try {
         const response = await new Promise((resolve, reject) => {
-            setTimeout(() => Math.random() > 0.5 ? resolve("Data loaded successfully") : reject(), 3000);
-    });
+            setTimeout(
+                () =>
+                    Math.random() > 0.5 ? resolve("Data loaded successfully") : reject(),
+                3000
+            );
+        });
         loadingText.style.display = 'none'; //hide loading msg
         dataText.textContent = response; //show fetched data
     } catch (error) {
