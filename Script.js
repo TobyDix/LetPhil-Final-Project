@@ -13,10 +13,11 @@ async function fetchData() {
                 3000
             );
         });
-        loadingText.style.display = 'none'; //hide loading msg
         dataText.textContent = response; //show fetched data
     } catch (error) {
         loadingText.style.display = 'none';
         dataText.textContent = 'Error loading data';
+    }   finally {
+        loadingText.style.display = 'none'; //hide loading msg
     }
 }
